@@ -48,6 +48,8 @@ Short-term certainty is highest for Bridge (the old internet isn't going away). 
 
 ```
 .
+├── paper/                        # LaTeX output (open in Overleaf)
+│   └── main.tex                  # Always the latest version
 ├── framework/                    # Core cognitive frameworks
 │   └── 00-cognitive-framework.md # The master framework (Chinese)
 ├── landscape/                    # Market landscape tracking
@@ -61,6 +63,15 @@ Short-term certainty is highest for Bridge (the old internet isn't going away). 
 ├── CHANGELOG.md                  # Cognitive version history
 └── README.md                     # This file
 ```
+
+## Overleaf Integration
+
+The `paper/main.tex` file is regenerated with each research update. To use with Overleaf:
+
+1. In Overleaf → **New Project** → **Import from GitHub**
+2. Select this repo
+3. Compile `paper/main.tex`
+4. When the repo updates, click **Pull from GitHub** in Overleaf to get the latest version
 
 ## Key Numbers (as of 2026-02)
 

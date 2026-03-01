@@ -1,0 +1,367 @@
+% ============================================================
+% Agent Internet Infrastructure — Living Research Document
+% Auto-regenerated with each research update
+% Last generated: 2026-02-27 | Version: v1.0
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% ---- Packages ----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{xeCJK}                    % Chinese support
+\setCJKmainfont{STSong}               % Overleaf has this font
+\setCJKsansfont{STHeiti}
+\usepackage{geometry}
+\geometry{margin=2.4cm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue!70!black, urlcolor=blue!60!black, citecolor=green!50!black}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{amssymb}
+
+% ---- Colors ----
+\definecolor{layerblue}{HTML}{1e3a5f}
+\definecolor{bridgeorange}{HTML}{e67e22}
+\definecolor{nativegreen}{HTML}{27ae60}
+\definecolor{alertred}{HTML}{e74c3c}
+\definecolor{lightgray}{HTML}{f5f5f5}
+
+% ---- Title formatting ----
+\titleformat{\section}{\Large\bfseries\color{layerblue}}{}{0em}{}[\vspace{-0.5em}\rule{\textwidth}{0.8pt}]
+\titleformat{\subsection}{\large\bfseries\color{layerblue!80}}{}{0em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{}{0em}{}
+
+% ---- Header/Footer ----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray} Agent Internet Infrastructure}
+\fancyhead[R]{\small\color{gray} v1.0 | 2026-02-27}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---- Custom boxes ----
+\newtcolorbox{insightbox}{colback=layerblue!5, colframe=layerblue!60, title={\textbf{Key Insight}}, fonttitle=\bfseries\color{white}, coltitle=white, colbacktitle=layerblue}
+\newtcolorbox{whitespace}{colback=alertred!5, colframe=alertred!60, title={\textbf{White Space}}, fonttitle=\bfseries\color{white}, coltitle=white, colbacktitle=alertred}
+\newtcolorbox{updatebox}{colback=nativegreen!5, colframe=nativegreen!60, fonttitle=\bfseries}
+
+% ---- Document ----
+\begin{document}
+
+% ============================================================
+% TITLE PAGE
+% ============================================================
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries\color{layerblue} Agent Internet Infrastructure\\[0.5em]}
+{\LARGE 为 AI Agent 建的互联网基础设施\\[1em]}
+{\Large\color{gray} Living Research Document\\[2em]}
+\rule{0.6\textwidth}{1pt}\\[2em]
+{\large Version 1.0 — February 27, 2026\\[1em]}
+{\normalsize
+Research Log: \url{https://github.com/haopengWang17/agent-internet-infra}\\[3em]}
+\begin{tcolorbox}[colback=layerblue!5, colframe=layerblue, width=0.85\textwidth]
+\textbf{TL;DR:} 今天的互联网是为人类设计的（HTML页面、验证码、信用卡支付）。AI Agent 正在催生一套全新的基础设施——结构化数据接口、机器身份、自主支付、Agent 间通信协议。我们正处于 ``TCP/IP 时刻''：协议刚刚确立，原生基础设施刚开始搭建，方向不可逆，但距大规模应用还有 2--3 年。
+\end{tcolorbox}
+\vfill
+{\small\color{gray} 本文档随研究迭代自动生成，最新版始终在 GitHub repo 中}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+% 1. EXECUTIVE SUMMARY
+% ============================================================
+\section{执行摘要}
+
+\subsection{核心发现}
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{协议标准化已完成}——MCP 达到 97M+ 月 SDK 下载，17,000+ 服务器，四大平台同时支持；A2A 转入 Linux Foundation，50+ 技术伙伴
+  \item \textbf{Agent 正在变成``客户''}——80\%+ 的 Neon 数据库由 Agent 自动创建，速度是人类的 4 倍
+  \item \textbf{专为 Agent 建的产品正在爆发}——Browserbase（\$300M 估值）、Daytona、E2B、Mem0 等已获得显著 traction
+  \item \textbf{四大结构性空白}——Agent 发现引擎、法币原生支付、Agent-native 网站、Agent 安全监控
+  \item \textbf{Gartner 预测 \$15T B2B Agent 中介采购（2028）}——机器客户时代不是科幻
+\end{enumerate}
+
+\subsection{数据信心度}
+
+\begin{tabular}{lll}
+\toprule
+\textbf{章节} & \textbf{信心度} & \textbf{说明} \\
+\midrule
+六层需求模型 & \textcolor{nativegreen}{$\bullet$} 高 & 多源交叉验证 \\
+产品深度画像 & \textcolor{nativegreen}{$\bullet$} 高 & 官网+融资公告+媒体报道 \\
+协议分析 & \textcolor{nativegreen}{$\bullet$} 高 & 官方文档+采纳数据 \\
+市场规模 & \textcolor{bridgeorange}{$\bullet$} 中 & 依赖第三方预测，差异大 \\
+情景推演 & \textcolor{bridgeorange}{$\bullet$} 中 & 主观判断成分较大 \\
+空白机会 & \textcolor{bridgeorange}{$\bullet$} 中 & 基于当前扫描，可能遗漏 \\
+\bottomrule
+\end{tabular}
+
+% ============================================================
+% 2. CORE THINKING MODEL
+% ============================================================
+\section{核心思维模型}
+
+\subsection{第一性原理：Agent 的六大需求}
+
+\begin{insightbox}
+当前互联网的每一层都假设用户是人。Agent 要像人一样``上网''，需要在六个层面建立全新的基础设施。这是整个领域的认知锚点。
+\end{insightbox}
+
+\begin{longtable}{clp{3.5cm}p{3.5cm}p{3.5cm}}
+\toprule
+\textbf{\#} & \textbf{需求} & \textbf{核心问题} & \textbf{人类互联网} & \textbf{Agent 互联网} \\
+\midrule
+\endhead
+1 & \textbf{感知} & 怎么``看到''信息？ & 浏览器渲染 HTML & 结构化数据 API / Agent 浏览器 \\
+2 & \textbf{身份} & 怎么证明``我是谁''？ & 用户名密码+验证码 & 机器身份 / Agent DNS \\
+3 & \textbf{支付} & 怎么花钱和赚钱？ & 信用卡+人工确认 & 可编程微支付 / Agent 钱包 \\
+4 & \textbf{通信} & 怎么和其他 Agent 对话？ & 人通过 UI 操作 & MCP / A2A 标准协议 \\
+5 & \textbf{发现} & 怎么找到需要的服务？ & 搜索引擎 / App Store & Agent 注册表 / 服务目录 \\
+6 & \textbf{运行} & 在哪里``活着''？ & 传统云（无状态容器） & 有状态沙盒 / Agent 原生计算 \\
+\bottomrule
+\end{longtable}
+
+\subsection{Bridge vs Native 二分法}
+
+\begin{tabular}{lp{4cm}p{2.5cm}p{2.5cm}p{2.5cm}}
+\toprule
+\textbf{类型} & \textbf{定义} & \textbf{示例} & \textbf{短期价值} & \textbf{长期风险} \\
+\midrule
+\textcolor{bridgeorange}{\textbf{Bridge}} & 让 Agent 能用人类互联网 & Browserbase, Firecrawl & 高 & MCP 普及可能取代 \\
+\textcolor{nativegreen}{\textbf{Native}} & 给 Agent 建全新基础设施 & Daytona, x402, ANS & 中（需采纳） & 如果方向对，成为新范式 \\
+\textbf{Hybrid} & 从桥梁切入向原生演进 & Arcade.dev, Clerk & 高 & 需要持续进化 \\
+\bottomrule
+\end{tabular}
+
+\subsection{互联网历史类比时钟}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{互联网阶段} & \textbf{Agent 互联网对应} & \textbf{时间} \\
+\midrule
+ARPANET（少数节点互联） & 单 Agent 调单 API & 2023--2024 \\
+\textbf{TCP/IP + DNS} & \textbf{MCP/A2A + ANS $\leftarrow$ 当前} & \textbf{2025--2026} \\
+WWW + 浏览器大战 & Agent 框架竞争 & 2026--2027 \\
+门户 $\to$ 搜索引擎 & Agent 注册表 $\to$ 发现引擎 & 2027--2028 \\
+电商 + 支付基建 & Agent 经济 + 可编程支付 & 2028--2030 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================
+% 3. SIX LAYERS DEEP DIVE
+% ============================================================
+\section{六层基础设施详解}
+
+\subsection{第 1 层：感知与数据获取}
+
+\textbf{核心问题}：Agent 怎么``看到''互联网上的信息？
+
+\begin{longtable}{lllll}
+\toprule
+\textbf{公司} & \textbf{类型} & \textbf{一句话} & \textbf{融资} & \textbf{Traction} \\
+\midrule
+\endhead
+Browserbase & Bridge & 托管无头浏览器集群 & \$67.5M, \$300M 估值 & 50M 会话/年 \\
+Firecrawl & Bridge & 网页$\to$结构化 JSON & YC & 覆盖 96\% 网页 \\
+Crawl4AI & OSS & 开源 LLM-ready 爬虫 & --- & 38,700+ GitHub stars \\
+Steel.dev & OSS & 开源浏览器 API & --- & <1s 启动 \\
+\bottomrule
+\end{longtable}
+
+\subsection{第 2 层：身份与信任}
+
+\textbf{核心问题}：Agent 怎么证明身份？怎么建立 Agent 间信任？
+
+\begin{longtable}{lllp{5cm}}
+\toprule
+\textbf{公司} & \textbf{类型} & \textbf{融资} & \textbf{关键进展} \\
+\midrule
+\endhead
+GoDaddy ANS & Native & 内部 & IETF 标准草案, Salesforce 集成 \\
+Arcade.dev & Hybrid & \$12M Seed & Okta+Redis 团队, MCP 核心贡献者 \\
+Clerk & Hybrid & --- & Agent Toolkit \\
+Auth0 (Okta) & Hybrid & 大公司 & Agent 安全身份方案 \\
+\bottomrule
+\end{longtable}
+
+\subsection{第 3 层：支付与经济}
+
+\textbf{核心问题}：Agent 怎么自主交易？
+
+\begin{longtable}{lllp{5cm}}
+\toprule
+\textbf{方案} & \textbf{发起方} & \textbf{路线} & \textbf{采纳} \\
+\midrule
+\endhead
+x402 & Coinbase & 加密/USDC & 50M+ 交易, Cloudflare 集成 \\
+AP2 & Google & 法币+加密 & Mastercard, PayPal 参与 \\
+Agentic Wallets & Coinbase & Agent 专用钱包 & 新产品 \\
+MoonPay Wallets & MoonPay & 非托管 Agent 钱包 & 新产品 \\
+\bottomrule
+\end{longtable}
+
+\subsection{第 4 层：通信与协作协议}
+
+\textbf{核心问题}：Agent 之间怎么对话和协作？
+
+\begin{longtable}{llp{3cm}p{4cm}l}
+\toprule
+\textbf{协议} & \textbf{发起方} & \textbf{功能} & \textbf{采纳} & \textbf{治理} \\
+\midrule
+\endhead
+MCP & Anthropic & Agent $\leftrightarrow$ 工具/数据 & 17K+ 服务器, 97M+ 月下载 & AAIF \\
+A2A & Google & Agent $\leftrightarrow$ Agent & 50+ 伙伴 & Linux Foundation \\
+ACP & IBM & 分布式消息 & JetBrains 集成 & IBM \\
+ANP & 社区 & 去中心化网络 & 早期 & 社区 \\
+\bottomrule
+\end{longtable}
+
+\begin{insightbox}
+MCP = Agent 的感觉器官（连接工具和数据）；A2A = Agent 的社交能力（和其他 Agent 协作）。\textbf{互补不竞争}，大多数系统会同时用两者。
+\end{insightbox}
+
+\subsection{第 5 层：发现与注册}
+
+极早期。大厂各自建注册表（AWS / Microsoft / Salesforce），缺乏跨平台开放标准。GoDaddy ANS 是最接近``Agent 的 DNS''的方案。
+
+\subsection{第 6 层：运行时与计算}
+
+\begin{longtable}{llp{4cm}lp{3.5cm}}
+\toprule
+\textbf{公司} & \textbf{类型} & \textbf{核心差异} & \textbf{融资} & \textbf{Traction} \\
+\midrule
+\endhead
+Daytona & Native & fork/snapshot/resume & \$31M & ARR \$1M$\to$\$2M (6周) \\
+E2B & Native & Firecracker microVM, 80ms 启动 & \$32M & 88\% Fortune 100 \\
+Neon & Native & 80\%+ DB 由 Agent 创建 & 被 Databricks 收购 & --- \\
+\bottomrule
+\end{longtable}
+
+% ============================================================
+% 4. INFLECTION POINTS & SCENARIOS
+% ============================================================
+\section{拐点追踪与情景推演}
+
+\subsection{五大拐点}
+
+\begin{longtable}{clp{3cm}p{5cm}}
+\toprule
+\textbf{\#} & \textbf{拐点} & \textbf{状态} & \textbf{触发信号} \\
+\midrule
+\endhead
+1 & 协议标准化 & \textcolor{nativegreen}{$\checkmark$ 已发生} & MCP 97M 下载; AAIF 成立 \\
+2 & Agent 变成``客户'' & \textcolor{bridgeorange}{$\circ$ 进行中} & 80\%+ Neon DB 由 Agent 创建 \\
+3 & 企业大规模部署 & $\triangleright$ 2026--2027 & 100\%企业计划扩大 Agent 使用 \\
+4 & 安全信任框架 & $\triangleright$ 2026--2028 & EU AI Act 2026.8 生效 \\
+5 & 大厂全面入场 & \textcolor{bridgeorange}{$\circ$ 进行中} & AWS AgentCore, Databricks 收购 Neon \\
+\bottomrule
+\end{longtable}
+
+\subsection{三情景概率}
+
+\begin{tabular}{lcp{7cm}p{3cm}}
+\toprule
+\textbf{情景} & \textbf{概率} & \textbf{描述} & \textbf{触发信号} \\
+\midrule
+\textcolor{nativegreen}{乐观} & 30--40\% & Agent 互联网 2028 年成为现实 & MCP 服务器 >50K \\
+\textcolor{bridgeorange}{基准} & 40--50\% & 缓慢推进，2030 年成形 & 企业续费率 \\
+\textcolor{alertred}{悲观} & 10--20\% & Agent 泡沫破裂 & 重大安全事件 \\
+\bottomrule
+\end{tabular}
+
+% ============================================================
+% 5. WHITE SPACES
+% ============================================================
+\section{四大结构性空白}
+
+\begin{whitespace}
+这些是当前 Agent 互联网基础设施中\textbf{没有成熟玩家}的结构性空白——每一个都可能孕育 \$10B+ 公司。
+\end{whitespace}
+
+\begin{longtable}{lp{3cm}p{7cm}}
+\toprule
+\textbf{空白} & \textbf{互联网类比} & \textbf{为什么重要} \\
+\midrule
+\endhead
+``Google'' for Agents & 搜索引擎 & 10 亿 Agent (2029) 需要互相找到；当前大厂各建围墙花园 \\
+``Stripe'' for Agents & Stripe & x402 只走加密路线；法币世界的 Agent 原生支付还完全空白 \\
+Agent-native 网站 & SaaS & 当 MCP 普及，会有服务只面向 Agent（无 HTML，只有 API/MCP 端点） \\
+``Datadog'' for Agents & 安全基础设施 & 一个被攻陷 Agent 可在 4h 内污染 87\% 下游决策 \\
+\bottomrule
+\end{longtable}
+
+% ============================================================
+% 6. KEY DATA DASHBOARD
+% ============================================================
+\section{关键数据仪表盘}
+
+\begin{tabular}{lrl}
+\toprule
+\textbf{指标} & \textbf{数值} & \textbf{来源} \\
+\midrule
+AI Agent 市场规模（2025） & \$80.3 亿 & Fortune Business Insights \\
+AI Agent 市场预测（2034） & \$2,513.8 亿 & Fortune Business Insights \\
+年复合增长率 & 46.6\% & Fortune Business Insights \\
+AI Agent 创业融资（2024） & \$38 亿 & CB Insights \\
+MCP 服务器数量 & 17,000+ & 社区目录 \\
+MCP 月 SDK 下载 & 97M+ & npm/PyPI \\
+x402 交易量 & 5,000 万+ & Coinbase \\
+Gartner B2B Agent 中介采购（2028） & \$15 万亿 & Gartner \\
+全球活跃 Agent（2029） & 10 亿+ & IDC \\
+企业应用集成 Agent（2026） & 40\% & Gartner \\
+\bottomrule
+\end{tabular}
+
+% ============================================================
+% 7. OPEN QUESTIONS
+% ============================================================
+\section{持续追踪的十大问题}
+
+\begin{enumerate}[leftmargin=2em]
+  \item Agent-native 的网站/服务长什么样？（MCP 服务器是最接近的雏形）
+  \item Agent 身份最终走中心化（ANS）还是去中心化（DID）？
+  \item Agent 支付走加密（x402）还是法币（AP2）？
+  \item 大厂会不会把 Agent 基建全部垂直整合？
+  \item MCP 之上的``中间件''长什么样？（类比 HTTP 之上的 CDN/API Gateway）
+  \item Agent 记忆会成为独立基础设施层，还是被 LLM 长上下文取代？
+  \item ``Agent 幻灭谷''（40\% 项目被砍）对基建公司的实际影响？
+  \item 第一个``杀手级'' Agent-native 应用是什么？
+  \item Agent 安全会催生多大的独立市场？
+  \item 中国市场会走什么不同路径？
+\end{enumerate}
+
+% ============================================================
+% 8. VERSION HISTORY
+% ============================================================
+\section{版本历史}
+
+\begin{tabular}{llp{9cm}}
+\toprule
+\textbf{版本} & \textbf{日期} & \textbf{关键更新} \\
+\midrule
+v1.0 & 2026-02-27 & 初始框架：六层模型、Bridge/Native 二分法、五大拐点、三情景、十大问题、25+ 公司追踪 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2em}
+\begin{center}
+\rule{0.5\textwidth}{0.4pt}\\[1em]
+{\small\color{gray} 本文档由 AI 辅助研究生成，人工审阅校准。\\
+GitHub: \url{https://github.com/haopengWang17/agent-internet-infra}\\
+License: CC BY 4.0}
+\end{center}
+
+\end{document}
